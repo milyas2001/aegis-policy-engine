@@ -1,0 +1,71 @@
+# Rust
+/target/
+profiler/target/
+**/*.rs.bk
+Cargo.lock
+
+# Go
+synthesizer/vendor/
+operator/vendor/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.cache/
+dashboard/.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+venv/
+.venv/
+
+# eBPF build artifacts
+ebpf/*.o
+ebpf/*.ll
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Docker
+.docker/
+
+# Helm
+deploy/helm/aegis/charts/
+*.tgz
+
+# Coverage / testing
+coverage/
+*.cover
+*.out
+htmlcov/
+
+# Build artifacts
+bin/
+dist/
+build/
