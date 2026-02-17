@@ -1,0 +1,101 @@
+{{- if .Values.rbac.create -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "aegis.fullname" . }}-operator
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+rules:
+  # Core resources
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "pods/status"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+  # AEGIS CRDs
+  - apiGroups: ["aegis.io"]
+    resources: ["behaviorprofiles", "behaviorprofiles/status", "behaviorprofiles/finalizers"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["aegis.io"]
+    resources: ["securitypolicies", "securitypolicies/status", "securitypolicies/finalizers"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # NetworkPolicy management
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # CiliumNetworkPolicy management
+  - apiGroups: ["cilium.io"]
+    resources: ["ciliumnetworkpolicies"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Tetragon TracingPolicy management
+  - apiGroups: ["cilium.io"]
+    resources: ["tracingpolicies"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Security Profiles Operator
+  - apiGroups: ["security-profiles-operator.x-k8s.io"]
+    resources: ["seccompprofiles"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Apps for deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments", "daemonsets", "replicasets", "statefulsets"]
+    verbs: ["get", "list", "watch"]
+  # Coordination for leader election
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "aegis.fullname" . }}-operator
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "aegis.fullname" . }}-operator
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "aegis.serviceAccountName" . }}
+    namespace: {{ include "aegis.namespace" . }}
+---
+# Profiler needs elevated permissions for eBPF
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "aegis.fullname" . }}-profiler
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["aegis.io"]
+    resources: ["behaviorprofiles", "behaviorprofiles/status"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "aegis.fullname" . }}-profiler
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "aegis.fullname" . }}-profiler
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "aegis.serviceAccountName" . }}
+    namespace: {{ include "aegis.namespace" . }}
+{{- end }}

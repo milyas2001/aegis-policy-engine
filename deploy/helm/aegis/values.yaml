@@ -1,0 +1,188 @@
+# AEGIS Helm Chart Values
+# Default configuration for the AEGIS security platform
+
+global:
+  # Container image registry
+  imageRegistry: ""
+  # Image pull secrets
+  imagePullSecrets: []
+
+# Profiler - eBPF-based behavioral profiler (DaemonSet)
+profiler:
+  enabled: true
+  image:
+    repository: aegis-security/profiler
+    tag: ""  # defaults to Chart.appVersion
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  # Duration for profiling sessions (seconds)
+  defaultDuration: 300
+  # Sampling rate (1 = every event, 10 = every 10th)
+  samplingRate: 1
+  # Tracers to enable
+  tracers:
+    syscall: true
+    network: true
+    file: true
+  # Node selector for profiler pods
+  nodeSelector: {}
+  tolerations:
+    - effect: NoSchedule
+      operator: Exists
+  # Security context - requires privileged for eBPF
+  securityContext:
+    privileged: true
+    capabilities:
+      add:
+        - SYS_ADMIN
+        - SYS_PTRACE
+        - NET_ADMIN
+        - BPF
+        - PERFMON
+  # Volume mounts for eBPF access
+  hostPID: true
+  volumes:
+    - name: sys-kernel
+      hostPath:
+        path: /sys/kernel
+    - name: proc
+      hostPath:
+        path: /proc
+    - name: cgroup
+      hostPath:
+        path: /sys/fs/cgroup
+    - name: bpf
+      hostPath:
+        path: /sys/fs/bpf
+
+# Synthesizer - Policy generation service (Deployment)
+synthesizer:
+  enabled: true
+  image:
+    repository: aegis-security/synthesizer
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  service:
+    type: ClusterIP
+    httpPort: 8080
+    grpcPort: 9090
+  # Claude API configuration
+  ai:
+    enabled: false
+    # Reference to a Kubernetes secret containing the API key
+    apiKeySecret: ""
+    apiKeySecretKey: "api-key"
+  # Z3 verifier
+  verifier:
+    enabled: true
+    image:
+      repository: aegis-security/verifier
+      tag: ""
+      pullPolicy: IfNotPresent
+  nodeSelector: {}
+  tolerations: []
+
+# Operator - Kubernetes controller (Deployment)
+operator:
+  enabled: true
+  image:
+    repository: aegis-security/operator
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  # Leader election for HA
+  leaderElect: true
+  # Metrics port
+  metricsPort: 8443
+  # Health probe port
+  healthPort: 8081
+  nodeSelector: {}
+  tolerations: []
+
+# Dashboard - Web UI (Deployment)
+dashboard:
+  enabled: true
+  image:
+    repository: aegis-security/dashboard
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  service:
+    type: ClusterIP
+    port: 3000
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+    hosts:
+      - host: aegis.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+  nodeSelector: {}
+  tolerations: []
+
+# Shared configuration
+namespace: aegis-system
+
+# RBAC
+rbac:
+  create: true
+
+# Service Account
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+# Prometheus metrics
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    labels: {}
+
+# Pod disruption budget
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+# Enforcement mode: audit | enforce
+enforcementMode: audit
+
+# Log level: debug | info | warn | error
+logLevel: info
+
+# CRD installation
+crds:
+  install: true

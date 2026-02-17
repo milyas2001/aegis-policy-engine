@@ -1,0 +1,101 @@
+{{- if .Values.synthesizer.enabled -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "aegis.fullname" . }}-synthesizer
+  namespace: {{ include "aegis.namespace" . }}
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+    app.kubernetes.io/component: synthesizer
+spec:
+  replicas: {{ .Values.synthesizer.replicas }}
+  selector:
+    matchLabels:
+      {{- include "aegis.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: synthesizer
+  template:
+    metadata:
+      labels:
+        {{- include "aegis.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: synthesizer
+    spec:
+      serviceAccountName: {{ include "aegis.serviceAccountName" . }}
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: synthesizer
+          image: "{{ .Values.global.imageRegistry }}{{ .Values.synthesizer.image.repository }}:{{ .Values.synthesizer.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.synthesizer.image.pullPolicy }}
+          args:
+            - --listen={{ printf "0.0.0.0:%d" (int .Values.synthesizer.service.httpPort) }}
+            - --grpc-listen={{ printf "0.0.0.0:%d" (int .Values.synthesizer.service.grpcPort) }}
+            - --log-level={{ .Values.logLevel }}
+            {{- if and .Values.synthesizer.ai.enabled .Values.synthesizer.ai.apiKeySecret }}
+            - --claude-api-key=$(CLAUDE_API_KEY)
+            {{- end }}
+            {{- if .Values.synthesizer.verifier.enabled }}
+            - --verifier-path=/app/verifier
+            {{- end }}
+          {{- if and .Values.synthesizer.ai.enabled .Values.synthesizer.ai.apiKeySecret }}
+          env:
+            - name: CLAUDE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.synthesizer.ai.apiKeySecret }}
+                  key: {{ .Values.synthesizer.ai.apiKeySecretKey }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.synthesizer.service.httpPort }}
+              protocol: TCP
+            - name: grpc
+              containerPort: {{ .Values.synthesizer.service.grpcPort }}
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.synthesizer.resources | nindent 12 }}
+      {{- with .Values.synthesizer.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.synthesizer.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "aegis.fullname" . }}-synthesizer
+  namespace: {{ include "aegis.namespace" . }}
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+    app.kubernetes.io/component: synthesizer
+spec:
+  type: {{ .Values.synthesizer.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.synthesizer.service.httpPort }}
+      targetPort: http
+      protocol: TCP
+    - name: grpc
+      port: {{ .Values.synthesizer.service.grpcPort }}
+      targetPort: grpc
+      protocol: TCP
+  selector:
+    {{- include "aegis.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: synthesizer
+{{- end }}

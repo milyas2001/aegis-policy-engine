@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "aegis.fullname" . }}-config
+  namespace: {{ include "aegis.namespace" . }}
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+data:
+  # Global AEGIS configuration
+  enforcement-mode: {{ .Values.enforcementMode | quote }}
+  log-level: {{ .Values.logLevel | quote }}
+
+  # Profiler configuration
+  profiler-default-duration: {{ .Values.profiler.defaultDuration | quote }}
+  profiler-sampling-rate: {{ .Values.profiler.samplingRate | quote }}
+  profiler-tracer-syscall: {{ .Values.profiler.tracers.syscall | quote }}
+  profiler-tracer-network: {{ .Values.profiler.tracers.network | quote }}
+  profiler-tracer-file: {{ .Values.profiler.tracers.file | quote }}
+
+  # Synthesizer configuration
+  synthesizer-ai-enabled: {{ .Values.synthesizer.ai.enabled | quote }}
+  synthesizer-verifier-enabled: {{ .Values.synthesizer.verifier.enabled | quote }}
+
+  # Compliance frameworks to check
+  compliance-frameworks: |
+    - cis-kubernetes-1.7
+    - nist-sp-800-190
+    - nsa-kubernetes-hardening-v1.2
+    - pod-security-standards
+
+  # Default seccomp base syscalls (added to all profiles)
+  seccomp-base-syscalls: |
+    read,write,open,close,stat,fstat,lstat,poll,lseek,
+    mmap,mprotect,munmap,brk,rt_sigaction,rt_sigprocmask,
+    rt_sigreturn,ioctl,access,pipe,select,sched_yield,
+    mremap,madvise,dup,dup2,nanosleep,getpid,socket,
+    connect,accept,sendto,recvfrom,sendmsg,recvmsg,
+    shutdown,bind,listen,getsockname,getpeername,
+    setsockopt,getsockopt,clone,fork,vfork,execve,exit,
+    wait4,kill,uname,fcntl,flock,fsync,fdatasync,
+    truncate,ftruncate,getdents,getcwd,chdir,rename,
+    mkdir,rmdir,creat,link,unlink,symlink,readlink,
+    chmod,chown,lchown,umask,gettimeofday,getrlimit,
+    getuid,getgid,setuid,setgid,geteuid,getegid,
+    setpgid,getppid,getpgrp,setsid,setreuid,setregid,
+    getgroups,setgroups,setresuid,setresgid,getresuid,
+    getresgid,sigaltstack,statfs,fstatfs,arch_prctl,
+    set_tid_address,set_robust_list,exit_group,
+    epoll_create,epoll_ctl,epoll_wait,futex,
+    clock_gettime,clock_nanosleep,openat,newfstatat,
+    pread64,pwrite64,getrandom,memfd_create,
+    copy_file_range,io_uring_setup,io_uring_enter,
+    io_uring_register,rseq,clone3,close_range

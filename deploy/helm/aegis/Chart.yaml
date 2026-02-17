@@ -1,0 +1,25 @@
+apiVersion: v2
+name: aegis
+description: AEGIS - Autonomous eBPF Security Policy Synthesizer for Kubernetes
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/aegis-security/aegis
+sources:
+  - https://github.com/aegis-security/aegis
+maintainers:
+  - name: AEGIS Team
+    url: https://github.com/aegis-security
+keywords:
+  - security
+  - ebpf
+  - kubernetes
+  - policy
+  - seccomp
+  - apparmor
+  - tetragon
+  - cilium
+  - network-policy
+annotations:
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/category: security

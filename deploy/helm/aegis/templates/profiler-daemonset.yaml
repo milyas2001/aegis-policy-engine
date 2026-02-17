@@ -1,0 +1,71 @@
+{{- if .Values.profiler.enabled -}}
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "aegis.fullname" . }}-profiler
+  namespace: {{ include "aegis.namespace" . }}
+  labels:
+    {{- include "aegis.labels" . | nindent 4 }}
+    app.kubernetes.io/component: profiler
+spec:
+  selector:
+    matchLabels:
+      {{- include "aegis.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: profiler
+  template:
+    metadata:
+      labels:
+        {{- include "aegis.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: profiler
+    spec:
+      serviceAccountName: {{ include "aegis.serviceAccountName" . }}
+      hostPID: {{ .Values.profiler.hostPID }}
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: profiler
+          image: "{{ .Values.global.imageRegistry }}{{ .Values.profiler.image.repository }}:{{ .Values.profiler.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.profiler.image.pullPolicy }}
+          args:
+            - --duration={{ .Values.profiler.defaultDuration }}
+            - --sampling-rate={{ .Values.profiler.samplingRate }}
+            {{- if .Values.profiler.tracers.syscall }}
+            - --syscall
+            {{- end }}
+            {{- if .Values.profiler.tracers.network }}
+            - --network
+            {{- end }}
+            {{- if .Values.profiler.tracers.file }}
+            - --file
+            {{- end }}
+            - --synthesizer-endpoint=http://{{ include "aegis.fullname" . }}-synthesizer:{{ .Values.synthesizer.service.httpPort }}
+            - --log-level={{ .Values.logLevel }}
+          securityContext:
+            {{- toYaml .Values.profiler.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.profiler.resources | nindent 12 }}
+          volumeMounts:
+            - name: sys-kernel
+              mountPath: /sys/kernel
+              readOnly: true
+            - name: proc
+              mountPath: /host/proc
+              readOnly: true
+            - name: cgroup
+              mountPath: /sys/fs/cgroup
+              readOnly: true
+            - name: bpf
+              mountPath: /sys/fs/bpf
+      volumes:
+        {{- toYaml .Values.profiler.volumes | nindent 8 }}
+      {{- with .Values.profiler.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.profiler.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}
