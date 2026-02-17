@@ -1,0 +1,117 @@
+# Test workload for AEGIS E2E testing
+# Deploys a simple nginx pod and creates a BehaviorProfile to profile it
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aegis-test
+  labels:
+    app.kubernetes.io/part-of: aegis-e2e
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-nginx
+  namespace: aegis-test
+  labels:
+    app: test-nginx
+    app.kubernetes.io/part-of: aegis-e2e
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-nginx
+  template:
+    metadata:
+      labels:
+        app: test-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-nginx
+  namespace: aegis-test
+spec:
+  selector:
+    app: test-nginx
+  ports:
+    - port: 80
+      targetPort: 80
+---
+# BehaviorProfile to trigger AEGIS profiling
+apiVersion: aegis.io/v1alpha1
+kind: BehaviorProfile
+metadata:
+  name: test-nginx-profile
+  namespace: aegis-test
+  labels:
+    app.kubernetes.io/part-of: aegis-e2e
+spec:
+  podRef:
+    name: test-nginx
+    namespace: aegis-test
+  profilingDuration: "60s"
+  tracers:
+    syscall: true
+    network: true
+    file: true
+  autoSynthesize: true
+  enforcementMode: audit
+---
+# Test pod that generates network traffic for profiling
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-generator
+  namespace: aegis-test
+  labels:
+    app.kubernetes.io/part-of: aegis-e2e
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: traffic-generator
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: curl
+          image: curlimages/curl:8.5.0
+          command:
+            - /bin/sh
+            - -c
+            - |
+              # Generate various types of traffic for profiling
+              echo "Starting traffic generation..."
+
+              # HTTP requests to the test nginx
+              for i in $(seq 1 20); do
+                curl -s http://test-nginx.aegis-test.svc.cluster.local/ > /dev/null
+                sleep 1
+              done
+
+              # DNS lookups
+              nslookup kubernetes.default.svc.cluster.local > /dev/null 2>&1 || true
+              nslookup test-nginx.aegis-test.svc.cluster.local > /dev/null 2>&1 || true
+
+              echo "Traffic generation complete."
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
