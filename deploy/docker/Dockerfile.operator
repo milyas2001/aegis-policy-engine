@@ -1,0 +1,21 @@
+# AEGIS Operator - Multi-stage build
+FROM golang:1.22-bookworm AS builder
+
+WORKDIR /build
+COPY operator/go.mod operator/go.sum* ./operator/
+
+WORKDIR /build/operator
+RUN go mod download
+
+COPY operator/ .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /aegis-operator ./cmd/
+
+# Runtime
+FROM gcr.io/distroless/static-debian12:nonroot
+
+COPY --from=builder /aegis-operator /usr/local/bin/aegis-operator
+
+USER 65534:65534
+
+ENTRYPOINT ["aegis-operator"]
+CMD ["--leader-elect"]

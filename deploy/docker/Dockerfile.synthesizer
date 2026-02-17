@@ -1,0 +1,48 @@
+# AEGIS Synthesizer - Multi-stage build
+# Stage 1: Build Go binary
+FROM golang:1.22-bookworm AS go-builder
+
+WORKDIR /build
+COPY synthesizer/go.mod synthesizer/go.sum* ./synthesizer/
+
+WORKDIR /build/synthesizer
+RUN go mod download
+
+COPY synthesizer/ .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /aegis-synthesizer ./cmd/
+
+# Stage 2: Python Z3 verifier
+FROM python:3.11-slim-bookworm AS python-builder
+
+WORKDIR /build
+COPY synthesizer/internal/verifier/requirements.txt* ./
+
+RUN pip install --no-cache-dir --target=/python-deps \
+    z3-solver>=4.12.0 \
+    pyyaml>=6.0
+
+COPY synthesizer/internal/verifier/ /verifier/
+
+# Stage 3: Runtime
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    python3 \
+    python3-minimal \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -r -s /bin/false aegis
+
+COPY --from=go-builder /aegis-synthesizer /usr/local/bin/aegis-synthesizer
+COPY --from=python-builder /python-deps /usr/lib/python3/dist-packages/
+COPY --from=python-builder /verifier /opt/aegis/verifier/
+
+RUN mkdir -p /var/aegis/policies && chown aegis:aegis /var/aegis/policies
+
+USER aegis
+
+EXPOSE 8080 9090
+
+ENTRYPOINT ["aegis-synthesizer"]
+CMD ["--listen=0.0.0.0:8080", "--grpc-listen=0.0.0.0:9090", "--verifier-path=/opt/aegis/verifier"]

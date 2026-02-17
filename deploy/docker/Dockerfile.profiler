@@ -1,0 +1,57 @@
+# AEGIS Profiler - Multi-stage build
+# Stage 1: Build eBPF programs
+FROM ubuntu:22.04 AS ebpf-builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    clang-15 \
+    llvm-15 \
+    libbpf-dev \
+    linux-headers-generic \
+    make \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY ebpf/ ebpf/
+COPY Makefile .
+
+RUN make ebpf
+
+# Stage 2: Build Rust profiler
+FROM rust:1.77-bookworm AS rust-builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libbpf-dev \
+    libelf-dev \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY Cargo.toml Cargo.lock* ./
+COPY profiler/ profiler/
+
+# Build dependencies first for layer caching
+RUN mkdir -p profiler/src && \
+    echo "fn main() {}" > profiler/src/main.rs && \
+    cargo build --release --manifest-path profiler/Cargo.toml 2>/dev/null || true
+
+# Build actual binary
+COPY profiler/src/ profiler/src/
+RUN cargo build --release --manifest-path profiler/Cargo.toml
+
+# Stage 3: Runtime
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libbpf1 \
+    libelf1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -r -s /bin/false aegis
+
+COPY --from=ebpf-builder /build/ebpf/*.o /opt/aegis/ebpf/
+COPY --from=rust-builder /build/target/release/aegis-profiler /usr/local/bin/aegis-profiler
+
+# Profiler needs root for eBPF
+ENTRYPOINT ["aegis-profiler"]
+CMD ["--help"]
