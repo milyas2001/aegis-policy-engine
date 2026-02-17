@@ -1,0 +1,55 @@
+[package]
+name = "aegis-profiler"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "AEGIS eBPF behavioral profiler for Kubernetes workloads"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# eBPF userspace library
+libbpf-rs = "0.23"
+libbpf-sys = "1.4"
+plain = "0.2"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# gRPC client (communicates with synthesizer)
+tonic = "0.11"
+prost = "0.12"
+
+# Kubernetes
+kube = { version = "0.90", features = ["runtime", "client", "derive"] }
+k8s-openapi = { version = "0.21", features = ["latest"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Metrics
+prometheus = "0.13"
+
+# UUID
+uuid = { version = "1", features = ["v4"] }
+
+# Nix for linux-specific ops
+nix = { version = "0.28", features = ["fs", "process"] }
+
+[build-dependencies]
+libbpf-cargo = "0.23"
