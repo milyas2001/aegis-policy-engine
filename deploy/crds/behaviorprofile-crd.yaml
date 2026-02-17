@@ -1,0 +1,215 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: behaviorprofiles.aegis.io
+  labels:
+    app.kubernetes.io/name: aegis
+    app.kubernetes.io/managed-by: aegis
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+spec:
+  group: aegis.io
+  names:
+    kind: BehaviorProfile
+    listKind: BehaviorProfileList
+    plural: behaviorprofiles
+    singular: behaviorprofile
+    shortNames:
+      - bp
+      - bprof
+    categories:
+      - aegis
+      - security
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Pod
+          type: string
+          jsonPath: .spec.podRef.name
+          description: Target pod name
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+          description: Current profiling phase
+        - name: Risk
+          type: number
+          jsonPath: .status.riskScore
+          format: float
+          description: Computed risk score
+        - name: Syscalls
+          type: integer
+          jsonPath: .status.observedSyscalls
+          description: Number of unique observed syscalls
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      schema:
+        openAPIV3Schema:
+          type: object
+          description: BehaviorProfile captures the observed runtime behavior of a Kubernetes pod through eBPF tracing.
+          properties:
+            apiVersion:
+              type: string
+            kind:
+              type: string
+            metadata:
+              type: object
+            spec:
+              type: object
+              required:
+                - podRef
+              properties:
+                podRef:
+                  type: object
+                  description: Reference to the target pod to profile.
+                  required:
+                    - name
+                  properties:
+                    name:
+                      type: string
+                      description: Name of the target pod.
+                    namespace:
+                      type: string
+                      description: Namespace of the target pod.
+                profilingDuration:
+                  type: string
+                  description: Duration for which profiling should run (e.g., "5m", "300s").
+                  default: "5m"
+                  pattern: "^[0-9]+(s|m|h)$"
+                tracers:
+                  type: object
+                  description: Which eBPF tracers to enable.
+                  properties:
+                    syscall:
+                      type: boolean
+                      default: true
+                      description: Enable syscall tracing via raw_syscalls tracepoints.
+                    network:
+                      type: boolean
+                      default: true
+                      description: Enable network tracing via kprobes on tcp_connect, inet_csk_accept, etc.
+                    file:
+                      type: boolean
+                      default: true
+                      description: Enable file access tracing via LSM hooks and kprobes.
+                autoSynthesize:
+                  type: boolean
+                  default: true
+                  description: Automatically trigger policy synthesis upon profiling completion.
+                enforcementMode:
+                  type: string
+                  enum:
+                    - audit
+                    - enforce
+                  default: audit
+                  description: Whether generated policies should be applied in audit or enforce mode.
+                samplingRate:
+                  type: integer
+                  minimum: 1
+                  maximum: 1000
+                  default: 1
+                  description: Event sampling rate (1 = every event, N = every Nth event).
+            status:
+              type: object
+              properties:
+                phase:
+                  type: string
+                  description: Current phase of the profiling lifecycle.
+                  enum:
+                    - Pending
+                    - Profiling
+                    - Analyzing
+                    - Complete
+                    - Failed
+                riskScore:
+                  type: number
+                  format: float
+                  minimum: 0
+                  maximum: 1
+                  description: Computed risk score from 0.0 (safe) to 1.0 (dangerous).
+                observedSyscalls:
+                  type: integer
+                  description: Count of unique syscalls observed during profiling.
+                observedPorts:
+                  type: object
+                  properties:
+                    ingress:
+                      type: array
+                      items:
+                        type: integer
+                      description: Inbound ports observed.
+                    egress:
+                      type: array
+                      items:
+                        type: integer
+                      description: Outbound ports observed.
+                observedDNS:
+                  type: array
+                  items:
+                    type: string
+                  description: DNS domains queried by the pod.
+                observedFilePaths:
+                  type: array
+                  items:
+                    type: string
+                  description: File paths accessed by the pod.
+                synthesizedPolicies:
+                  type: array
+                  items:
+                    type: string
+                  description: Names of SecurityPolicy CRs generated from this profile.
+                mitreMappings:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      techniqueId:
+                        type: string
+                        description: MITRE ATT&CK technique ID (e.g., T1059).
+                      techniqueName:
+                        type: string
+                        description: Human-readable technique name.
+                      tactic:
+                        type: string
+                        description: MITRE tactic category.
+                      confidence:
+                        type: number
+                        format: float
+                        minimum: 0
+                        maximum: 1
+                        description: Confidence level of the detection.
+                  description: MITRE ATT&CK technique mappings detected from behavior.
+                profileData:
+                  type: string
+                  description: Base64-encoded JSON of the full BehaviorProfile data.
+                startTime:
+                  type: string
+                  format: date-time
+                  description: When profiling started.
+                completionTime:
+                  type: string
+                  format: date-time
+                  description: When profiling completed.
+                conditions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                        enum: ["True", "False", "Unknown"]
+                      reason:
+                        type: string
+                      message:
+                        type: string
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
+                  description: Standard Kubernetes conditions for the resource.
