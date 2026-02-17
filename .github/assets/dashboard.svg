@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02"/>
+    </linearGradient>
+    <clipPath id="chartClip"><rect x="310" y="410" width="740" height="260"/></clipPath>
+  </defs>
+  <!-- Background -->
+  <rect width="1600" height="900" fill="#0d1117"/>
+  <!-- Window chrome -->
+  <rect width="1600" height="40" fill="#161b22"/>
+  <circle cx="20" cy="20" r="6" fill="#ff5f57"/>
+  <circle cx="40" cy="20" r="6" fill="#febc2e"/>
+  <circle cx="60" cy="20" r="6" fill="#28c840"/>
+  <text x="800" y="25" text-anchor="middle" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">AEGIS Security Dashboard</text>
+  <!-- Sidebar -->
+  <rect x="0" y="40" width="260" height="860" fill="#161b22"/>
+  <rect x="0" y="40" width="260" height="860" fill="none" stroke="#30363d" stroke-width="1"/>
+  <!-- Sidebar logo area -->
+  <g transform="translate(24,68)">
+    <rect width="28" height="28" rx="6" fill="#6366f1" opacity="0.2"/>
+    <path d="M14 4 L4 10 L4 18 C4 23 9 27 14 28 C19 27 24 23 24 18 L24 10 Z" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+    <path d="M10 16 L13 19 L19 13" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="88" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="16" font-weight="700">AEGIS</text>
+  <text x="64" y="104" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">Security Platform</text>
+  <!-- Sidebar nav items -->
+  <rect x="12" y="130" width="236" height="36" rx="6" fill="#6366f1" opacity="0.15"/>
+  <text x="44" y="153" fill="#6366f1" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Dashboard</text>
+  <rect x="20" y="140" width="14" height="14" rx="2" fill="none" stroke="#6366f1" stroke-width="1.2"/>
+  <rect x="23" y="143" width="3" height="3" fill="#6366f1"/><rect x="28" y="143" width="3" height="3" fill="#6366f1"/>
+  <rect x="23" y="148" width="3" height="3" fill="#6366f1"/><rect x="28" y="148" width="3" height="3" fill="#6366f1"/>
+  <text x="44" y="193" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">Workload Profiles</text>
+  <text x="44" y="229" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">Security Policies</text>
+  <text x="44" y="265" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">eBPF Traces</text>
+  <text x="44" y="301" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">Compliance</text>
+  <text x="44" y="337" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">MITRE ATT&amp;CK</text>
+  <text x="44" y="373" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">Settings</text>
+  <!-- Sidebar bottom -->
+  <line x1="12" y1="820" x2="248" y2="820" stroke="#30363d" stroke-width="1"/>
+  <circle cx="32" cy="852" r="14" fill="#6366f1" opacity="0.2"/>
+  <text x="32" y="856" text-anchor="middle" fill="#6366f1" font-family="system-ui,sans-serif" font-size="11" font-weight="600">AI</text>
+  <text x="54" y="848" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">admin@aegis.io</text>
+  <text x="54" y="864" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">Cluster: prod-east-1</text>
+  <!-- Main content header -->
+  <rect x="260" y="40" width="1340" height="56" fill="#0d1117"/>
+  <line x1="260" y1="96" x2="1600" y2="96" stroke="#30363d" stroke-width="1"/>
+  <text x="290" y="75" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="18" font-weight="700">Security Overview</text>
+  <text x="465" y="75" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">Last updated: 2 minutes ago</text>
+  <!-- Refresh button -->
+  <rect x="1460" y="56" width="100" height="30" rx="6" fill="#6366f1" opacity="0.15" stroke="#6366f1" stroke-width="1"/>
+  <text x="1510" y="76" text-anchor="middle" fill="#6366f1" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Refresh</text>
+  <!-- Stats cards row -->
+  <!-- Card 1: Policies Active -->
+  <rect x="290" y="120" width="245" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="290" y="120" width="4" height="110" rx="2" fill="#6366f1"/>
+  <text x="314" y="150" fill="#8b949e" font-family="system-ui,sans-serif" font-size="12">POLICIES ACTIVE</text>
+  <text x="314" y="190" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="36" font-weight="700">247</text>
+  <text x="374" y="190" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13">+12 today</text>
+  <text x="314" y="214" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">NetworkPolicy: 84 | Seccomp: 56 | AppArmor: 42</text>
+  <!-- Card 2: Compliance Score -->
+  <rect x="555" y="120" width="245" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="555" y="120" width="4" height="110" rx="2" fill="#22c55e"/>
+  <text x="579" y="150" fill="#8b949e" font-family="system-ui,sans-serif" font-size="12">COMPLIANCE SCORE</text>
+  <text x="579" y="190" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="36" font-weight="700">94.2%</text>
+  <text x="579" y="214" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">CIS: 96% | NIST: 93% | NSA: 91% | PSS: 97%</text>
+  <!-- Card 3: eBPF Events -->
+  <rect x="820" y="120" width="245" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="820" y="120" width="4" height="110" rx="2" fill="#f59e0b"/>
+  <text x="844" y="150" fill="#8b949e" font-family="system-ui,sans-serif" font-size="12">eBPF EVENTS / SEC</text>
+  <text x="844" y="190" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="36" font-weight="700">48.3K</text>
+  <text x="934" y="190" fill="#8b949e" font-family="system-ui,sans-serif" font-size="13">avg</text>
+  <text x="844" y="214" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">Syscall: 31K | Network: 12K | File: 5.3K</text>
+  <!-- Card 4: Threats Blocked -->
+  <rect x="1085" y="120" width="245" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="1085" y="120" width="4" height="110" rx="2" fill="#ef4444"/>
+  <text x="1109" y="150" fill="#8b949e" font-family="system-ui,sans-serif" font-size="12">THREATS BLOCKED</text>
+  <text x="1109" y="190" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="36" font-weight="700">1,847</text>
+  <text x="1109" y="214" fill="#ef4444" font-family="system-ui,sans-serif" font-size="11">3 critical in last 24h</text>
+  <!-- Compliance gauge section -->
+  <rect x="1085" y="260" width="245" height="310" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="1109" y="290" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Compliance</text>
+  <!-- Gauge arc background -->
+  <g transform="translate(1207,400)">
+    <path d="M-60 20 A65 65 0 1 1 60 20" fill="none" stroke="#30363d" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-60 20 A65 65 0 1 1 52 -37" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/>
+    <text x="0" y="5" text-anchor="middle" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="28" font-weight="700">94.2</text>
+    <text x="0" y="22" text-anchor="middle" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">out of 100</text>
+  </g>
+  <!-- Compliance breakdown -->
+  <g transform="translate(1109,460)">
+    <rect width="12" height="12" rx="2" fill="#22c55e"/><text x="18" y="11" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11">CIS Benchmark</text><text x="200" y="11" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">96%</text>
+    <rect y="22" width="12" height="12" rx="2" fill="#3b82f6"/><text x="18" y="33" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11">NIST SP 800-190</text><text x="200" y="33" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">93%</text>
+    <rect y="44" width="12" height="12" rx="2" fill="#f59e0b"/><text x="18" y="55" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11">NSA Hardening</text><text x="200" y="55" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">91%</text>
+    <rect y="66" width="12" height="12" rx="2" fill="#6366f1"/><text x="18" y="77" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11">Pod Security Std</text><text x="200" y="77" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">97%</text>
+  </g>
+  <!-- eBPF Trace Timeline chart -->
+  <rect x="290" y="260" width="775" height="310" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="314" y="290" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="14" font-weight="600">eBPF Trace Timeline</text>
+  <text x="1030" y="290" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">Last 24 hours</text>
+  <!-- Y-axis labels -->
+  <text x="330" y="330" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="end">60K</text>
+  <text x="330" y="395" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="end">40K</text>
+  <text x="330" y="460" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="end">20K</text>
+  <text x="330" y="525" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="end">0</text>
+  <!-- Grid lines -->
+  <line x1="340" y1="325" x2="1040" y2="325" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="340" y1="390" x2="1040" y2="390" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="340" y1="455" x2="1040" y2="455" stroke="#30363d" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="340" y1="520" x2="1040" y2="520" stroke="#30363d" stroke-width="0.5"/>
+  <!-- X-axis labels -->
+  <text x="370" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">00:00</text>
+  <text x="480" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">04:00</text>
+  <text x="590" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">08:00</text>
+  <text x="700" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">12:00</text>
+  <text x="810" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">16:00</text>
+  <text x="920" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">20:00</text>
+  <text x="1020" y="542" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">Now</text>
+  <!-- Syscall area chart -->
+  <path d="M370 430 Q410 420 450 410 Q490 395 530 380 Q570 370 610 365 Q650 360 690 345 Q730 350 770 360 Q810 355 850 340 Q890 335 930 330 Q970 340 1010 345 L1010 520 L370 520 Z" fill="url(#ag1)"/>
+  <path d="M370 430 Q410 420 450 410 Q490 395 530 380 Q570 370 610 365 Q650 360 690 345 Q730 350 770 360 Q810 355 850 340 Q890 335 930 330 Q970 340 1010 345" fill="none" stroke="#6366f1" stroke-width="2"/>
+  <!-- Network events line -->
+  <path d="M370 475 Q410 470 450 465 Q490 458 530 450 Q570 445 610 448 Q650 442 690 435 Q730 440 770 445 Q810 438 850 430 Q890 425 930 420 Q970 430 1010 435" fill="none" stroke="#22c55e" stroke-width="2"/>
+  <!-- File events line -->
+  <path d="M370 500 Q410 498 450 495 Q490 490 530 488 Q570 485 610 486 Q650 483 690 480 Q730 482 770 484 Q810 480 850 477 Q890 475 930 472 Q970 476 1010 478" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Legend -->
+  <g transform="translate(660,285)">
+    <rect width="8" height="8" rx="1" fill="#6366f1"/><text x="12" y="8" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10">Syscalls</text>
+    <rect x="72" width="8" height="8" rx="1" fill="#22c55e"/><text x="84" y="8" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10">Network</text>
+    <rect x="140" width="8" height="8" rx="1" fill="#f59e0b"/><text x="152" y="8" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10">File I/O</text>
+  </g>
+  <!-- Threat Map panel -->
+  <rect x="290" y="590" width="510" height="280" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="314" y="620" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Threat Map - MITRE ATT&amp;CK</text>
+  <!-- MITRE grid cells -->
+  <g transform="translate(310,640)">
+    <!-- Headers -->
+    <text x="0" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Initial Access</text>
+    <text x="95" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Execution</text>
+    <text x="175" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Persistence</text>
+    <text x="265" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Priv Escalation</text>
+    <text x="365" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Exfiltration</text>
+    <!-- Row 1 -->
+    <rect x="0" y="12" width="82" height="28" rx="4" fill="#ef4444" opacity="0.25"/><text x="41" y="30" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="9">T1190</text>
+    <rect x="92" y="12" width="72" height="28" rx="4" fill="#ef4444" opacity="0.4"/><text x="128" y="30" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="9">T1059</text>
+    <rect x="174" y="12" width="80" height="28" rx="4" fill="#f59e0b" opacity="0.25"/><text x="214" y="30" text-anchor="middle" fill="#fcd34d" font-family="system-ui,sans-serif" font-size="9">T1053</text>
+    <rect x="264" y="12" width="88" height="28" rx="4" fill="#22c55e" opacity="0.2"/><text x="308" y="30" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9">T1548</text>
+    <rect x="362" y="12" width="82" height="28" rx="4" fill="#ef4444" opacity="0.3"/><text x="403" y="30" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="9">T1041</text>
+    <!-- Row 2 -->
+    <rect x="0" y="48" width="82" height="28" rx="4" fill="#22c55e" opacity="0.2"/><text x="41" y="66" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9">T1133</text>
+    <rect x="92" y="48" width="72" height="28" rx="4" fill="#f59e0b" opacity="0.3"/><text x="128" y="66" text-anchor="middle" fill="#fcd34d" font-family="system-ui,sans-serif" font-size="9">T1203</text>
+    <rect x="174" y="48" width="80" height="28" rx="4" fill="#22c55e" opacity="0.15"/><text x="214" y="66" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9">T1078</text>
+    <rect x="264" y="48" width="88" height="28" rx="4" fill="#f59e0b" opacity="0.25"/><text x="308" y="66" text-anchor="middle" fill="#fcd34d" font-family="system-ui,sans-serif" font-size="9">T1068</text>
+    <rect x="362" y="48" width="82" height="28" rx="4" fill="#22c55e" opacity="0.15"/><text x="403" y="66" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9">T1567</text>
+    <!-- Row 3 -->
+    <rect x="92" y="84" width="72" height="28" rx="4" fill="#6366f1" opacity="0.2"/><text x="128" y="102" text-anchor="middle" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="9">T1610</text>
+    <rect x="174" y="84" width="80" height="28" rx="4" fill="#6366f1" opacity="0.15"/><text x="214" y="102" text-anchor="middle" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="9">T1543</text>
+    <rect x="264" y="84" width="88" height="28" rx="4" fill="#ef4444" opacity="0.2"/><text x="308" y="102" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="9">T1611</text>
+  </g>
+  <!-- Legend for threat levels -->
+  <g transform="translate(314,830)">
+    <rect width="10" height="10" rx="2" fill="#ef4444" opacity="0.4"/><text x="14" y="9" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Critical</text>
+    <rect x="64" width="10" height="10" rx="2" fill="#f59e0b" opacity="0.3"/><text x="78" y="9" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Warning</text>
+    <rect x="134" width="10" height="10" rx="2" fill="#22c55e" opacity="0.2"/><text x="148" y="9" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Low</text>
+    <rect x="178" width="10" height="10" rx="2" fill="#6366f1" opacity="0.2"/><text x="192" y="9" fill="#8b949e" font-family="system-ui,sans-serif" font-size="9">Info</text>
+  </g>
+  <!-- Policy Stats panel -->
+  <rect x="820" y="590" width="510" height="280" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="844" y="620" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Policy Distribution</text>
+  <!-- Policy table header -->
+  <g transform="translate(844,645)">
+    <text x="0" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" font-weight="600">POLICY TYPE</text>
+    <text x="200" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" font-weight="600">COUNT</text>
+    <text x="260" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" font-weight="600">VERIFIED</text>
+    <text x="340" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="10" font-weight="600">STATUS</text>
+    <line x1="0" y1="10" x2="460" y2="10" stroke="#30363d" stroke-width="0.5"/>
+    <!-- Row 1 -->
+    <circle cx="6" cy="30" r="4" fill="#6366f1"/><text x="16" y="34" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">NetworkPolicy</text>
+    <text x="214" y="34" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">84</text>
+    <text x="280" y="34" fill="#22c55e" font-family="system-ui,sans-serif" font-size="12">84</text>
+    <rect x="340" y="22" width="52" height="18" rx="9" fill="#22c55e" opacity="0.15"/><text x="366" y="35" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="10">Passing</text>
+    <line x1="0" y1="46" x2="460" y2="46" stroke="#30363d" stroke-width="0.3"/>
+    <!-- Row 2 -->
+    <circle cx="6" cy="64" r="4" fill="#3b82f6"/><text x="16" y="68" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">CiliumNetworkPolicy</text>
+    <text x="214" y="68" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">65</text>
+    <text x="280" y="68" fill="#22c55e" font-family="system-ui,sans-serif" font-size="12">65</text>
+    <rect x="340" y="56" width="52" height="18" rx="9" fill="#22c55e" opacity="0.15"/><text x="366" y="69" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="10">Passing</text>
+    <line x1="0" y1="80" x2="460" y2="80" stroke="#30363d" stroke-width="0.3"/>
+    <!-- Row 3 -->
+    <circle cx="6" cy="98" r="4" fill="#f59e0b"/><text x="16" y="102" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">Seccomp Profile</text>
+    <text x="214" y="102" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">56</text>
+    <text x="280" y="102" fill="#22c55e" font-family="system-ui,sans-serif" font-size="12">54</text>
+    <rect x="340" y="90" width="52" height="18" rx="9" fill="#f59e0b" opacity="0.15"/><text x="366" y="103" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="10">2 Warn</text>
+    <line x1="0" y1="114" x2="460" y2="114" stroke="#30363d" stroke-width="0.3"/>
+    <!-- Row 4 -->
+    <circle cx="6" cy="132" r="4" fill="#22c55e"/><text x="16" y="136" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">AppArmor Profile</text>
+    <text x="214" y="136" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">42</text>
+    <text x="280" y="136" fill="#22c55e" font-family="system-ui,sans-serif" font-size="12">42</text>
+    <rect x="340" y="124" width="52" height="18" rx="9" fill="#22c55e" opacity="0.15"/><text x="366" y="137" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="10">Passing</text>
+    <line x1="0" y1="148" x2="460" y2="148" stroke="#30363d" stroke-width="0.3"/>
+    <!-- Row 5 -->
+    <circle cx="6" cy="166" r="4" fill="#ef4444"/><text x="16" y="170" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">Tetragon Policy</text>
+    <text x="214" y="170" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="12">38</text>
+    <text x="280" y="170" fill="#22c55e" font-family="system-ui,sans-serif" font-size="12">37</text>
+    <rect x="340" y="158" width="52" height="18" rx="9" fill="#ef4444" opacity="0.15"/><text x="366" y="171" text-anchor="middle" fill="#ef4444" font-family="system-ui,sans-serif" font-size="10">1 Fail</text>
+  </g>
+  <!-- Total bar at bottom of policy panel -->
+  <g transform="translate(844,840)">
+    <text x="0" y="0" fill="#8b949e" font-family="system-ui,sans-serif" font-size="11">Total: 285 policies | Z3 Verified: 282 (98.9%)</text>
+  </g>
+</svg>
